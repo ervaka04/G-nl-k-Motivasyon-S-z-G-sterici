@@ -1,0 +1,79 @@
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(to bottom right, #fce4ec, #e3f2fd);
+  color: #333;
+}
+
+.motivasyon-karti, .ekle-karti {
+  background-color: #ffffffcc;
+  border-radius: 20px;
+  border: 1px solid #e28ba2;
+  transition: all 0.3s ease;
+}
+
+blockquote {
+  font-size: 1.2rem;
+}
+
+#favori-liste li {
+  font-size: 0.95rem;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  position: relative;
+  padding-right: 40px;
+
+
+}
+
+#favori-liste button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  background: transparent;
+  color: #dc3545;
+}
+#favori-panel {
+  background-color: #efd5e8; 
+
+}
+#kullanici-sozleri-alani {
+  background-color: #c8e9ef;
+  border-radius: 15px;
+  margin-top: 20px;
+  padding: 15px;
+}
+
+
+
+.btn-pink {
+  background-color: #f48fb1;
+  color: white;
+  border: none;
+}
+
+.btn-purple {
+  background-color: #ce93d8;
+  color: white;
+  border: none;
+}
+
+.fadein {
+  animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body.karanlik {
+  background: #1e1e2f !important;
+  color: white;
+}
+
+body.karanlik .motivasyon-karti,
+body.karanlik .ekle-karti {
+  background-color: #2e2e42;
+  color: white;
+}

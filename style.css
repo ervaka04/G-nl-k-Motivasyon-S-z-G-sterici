@@ -1,0 +1,151 @@
+
+const sozler = [
+  { metin: "Başarı, hazırlıkla fırsatın buluştuğu yerdir.", yazar: "Bobby Unser" },
+  { metin: "Bugün yapacağın şey, yarınını değiştirir.", yazar: "Anonim" },
+  { metin: "Hayallerinin peşinden gitmekten asla vazgeçme.", yazar: "Anonim" },
+  { metin: "İmkansız, sadece zaman alan bir kelimedir.", yazar: "Muhammed Ali" },
+  { metin: "Sessizce sıkı çalışın, bırakın başarı sesiniz olsun.", yazar: "Frank Ocean" },
+  { metin: "Başarı, konfor alanının dışında başlar.", yazar: "Anonim" },
+  { metin: "Dünyayı değiştirebilen insanla buna inanacak kadar deli olanlardır." , yazar: "Steve Jobs" },
+  { metin: "Büyük hayallerin olsun, çünkü küçükleri gerçekleştirmek daha az ilham verir.", yazar: "Anonim" },
+  { metin: "Kendine inandığın an, her şey mümkündür.", yazar: "Anonim" },
+  { metin: "Her yeni gün, yeniden başlamak için bir fırsattır." , yazar: "Anonim" },
+  { metin: "Bugün attığın küçük adımlar, yarının büyük başarılarını getirir.", yazar: "Anonim" },
+  { metin: "En karanlık an, şafaktan hemen öncedir.", yazar: "Anonim" },
+  { metin: "Bir adım at, gerisi kendiliğinden gelir.", yazar: "Anonim" },
+  { metin: "Korkularını değil, umutlarını besle.", yazar: "Anonim" },
+  { metin: "Zafer, zafer benimdir diyebilenindir. Başarı ise 'başaracağım' diye başlayarak sonunda 'başardım' diyenindir.",yazar: "Mustafa Kemal Atatürk" },
+  { metin: "Hayat, bisiklet sürmeye benzer. Dengeyi sağlamak için pedal çevirmeye devam etmek gerekir.",yazar: "Albert Einstein"},
+  { metin: "Hızlı gitmek değil, sürekli gitmek kazandırır.", yazar: "Anonim" },
+  { metin: "Kendini yeniden yazabileceğin her gün, yepyeni bir şanstır.", yazar: "Anonim" },
+  { metin: "Gölgeye bakma, güneşe yürü.", yazar: "Anonim" },
+  { metin: "Yavaş da olsa ilerliyorsan, hâlâ oyundasın.", yazar: "Anonim" },
+  { metin: "Dinlenmemek üzere yürümeye karar verenler, asla ve asla yorulmazlar.",yazar: "Mustafa Kemal Atatürk"},
+  { metin: "Ne zaman başarılı bir iş görseniz, birisi bir zamanlar mutlaka cesur bir karar almıştır.",yazar: "Peter Ducker"},
+
+];
+
+let tumSozler = [...sozler];
+
+$(document).ready(function () {
+  guncelTarihiGoster();
+    kullaniciSozleriYukle(); 
+  yeniSozGoster();
+  $("#yeni-soz").click(yeniSozGoster);
+  $("#favoriye-ekle").click(favoriEkle);
+  $("#tema-degistir").click(temaDegistir);
+  $("#soz-ekle").click(kullaniciSozuEkle);
+  favorileriYukle();
+});
+
+function yeniSozGoster() {
+  const rastgele = Math.floor(Math.random() * tumSozler.length);
+  const secilenSoz = tumSozler[rastgele];
+  $("#motivasyon-sozu").hide().text(secilenSoz.metin).fadeIn();
+  $("#yazar").text(secilenSoz.yazar);
+}
+
+function favoriEkle() {
+  const soz = $("#motivasyon-sozu").text();
+  const yazar = $("#yazar").text();
+  let favoriler = JSON.parse(localStorage.getItem("favoriler")) || [];
+
+  if (!favoriler.some(item => item.metin === soz && item.yazar === yazar)) {
+    favoriler.push({ metin: soz, yazar: yazar });
+    localStorage.setItem("favoriler", JSON.stringify(favoriler));
+    favorileriYukle();
+  }
+}
+
+function favoriSil(index) {
+  let favoriler = JSON.parse(localStorage.getItem("favoriler")) || [];
+  favoriler.splice(index, 1);
+  localStorage.setItem("favoriler", JSON.stringify(favoriler));
+  favorileriYukle();
+}
+
+function favorileriYukle() {
+  const favoriler = JSON.parse(localStorage.getItem("favoriler")) || [];
+  $("#favori-liste").empty();
+
+  favoriler.forEach((soz, index) => {
+    $("#favori-liste").append(
+      `<li class="list-group-item bg-light">${soz.metin} <br><small class="text-muted">${soz.yazar}</small>
+       <button onclick="favoriSil(${index})">🗑️</button></li>`
+    );
+  });
+}
+function kullaniciSozleriYukle() {
+  let kayitliSozler = JSON.parse(localStorage.getItem("kullaniciSozler")) || [];
+  tumSozler = tumSozler.concat(kayitliSozler);
+  kullaniciSozleriListele();
+}
+function kullaniciSozleriListele() {
+  const liste = $("#kullanici-soz-liste");
+  liste.empty();
+
+  const sozler = JSON.parse(localStorage.getItem("kullaniciSozler")) || [];
+
+  sozler.forEach((soz, index) => {
+    liste.append(`
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          ${soz.metin} <br>
+          <small class="text-muted">${soz.yazar}</small>
+        </div>
+        <button class="btn btn-sm btn-danger" onclick="kullaniciSozSil(${index})">🗑️</button>
+      </li>
+    `);
+  });
+}
+function kullaniciSozSil(index) {
+  let sozler = JSON.parse(localStorage.getItem("kullaniciSozler")) || [];
+  sozler.splice(index, 1);
+  localStorage.setItem("kullaniciSozler", JSON.stringify(sozler));
+
+  // Tum söz listesini de güncelle
+  tumSozler = tumSozler.filter((_, i) => i !== index);
+  kullaniciSozleriListele();
+}
+
+
+
+
+function temaDegistir() {
+  $("body").toggleClass("karanlik");
+}
+
+function kullaniciSozuEkle() {
+  const metin = $("#yeni-soz-metin").val().trim();
+  const yazar = $("#yeni-soz-yazar").val().trim() || "Anonim";
+
+  if (metin) {
+      const yeniSoz = { metin: metin, yazar: yazar };
+
+    // Geçici söz havuzuna ekle
+    tumSozler.push(yeniSoz);
+
+    // localStorage'a da ekle
+    let kullaniciSozler = JSON.parse(localStorage.getItem("kullaniciSozler")) || [];
+    kullaniciSozler.push(yeniSoz);
+    localStorage.setItem("kullaniciSozler", JSON.stringify(kullaniciSozler));
+
+    // Giriş alanlarını temizle
+    $("#yeni-soz-metin").val('');
+    $("#yeni-soz-yazar").val('');
+    alert("Söz başarıyla eklendi!");
+  } else {
+    alert("Lütfen bir söz giriniz.");
+  }
+}
+
+function guncelTarihiGoster() {
+  const bugun = new Date();
+  const tarih = bugun.toLocaleDateString("tr-TR", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+  });
+  $("#tarih").text(`📅 ${tarih}`);
+}
